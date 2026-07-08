@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Senior Opportunity System — A playbook for senior candidates</title>
+<meta name="description" content="Run a senior job search like a product, sales and strategy system. Position clearly, filter early, prepare deeply, negotiate calmly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ Tokens ============ */
+:root{
+  --ink:#0B0518; --panel:#160B2E; --panel2:#1E1140; --line:#2A1B4E;
+  --purple:#7844F9; --lav:#C4B5FD; --green:#34D399; --teal:#5EEAD4; --amber:#FBBF24; --pink:#F472B6;
+  --text:#FFFFFF; --body:#D1D5DB; --muted:#8B84A3;
+  --head:'Poppins',system-ui,sans-serif; --sans:'Inter',system-ui,sans-serif; --mono:'Courier New',Courier,monospace;
+  --r:18px; --rs:12px; --maxw:1060px;
+  --shadow:0 12px 32px rgba(0,0,0,.4);
+}
+html[data-theme="light"]{
+  --ink:#FBFAFF; --panel:#FFFFFF; --panel2:#F4F0FF; --line:#E4DBFB;
+  --lav:#6D3AE8; --text:#160B2E; --body:#3B3357; --muted:#6B6485;
+  --shadow:0 12px 32px rgba(120,68,249,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--ink);color:var(--body);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+h1,h2,h3,h4{font-family:var(--head);color:var(--text);line-height:1.2}
+::selection{background:var(--purple);color:#fff}
+
+/* ============ Nav ============ */
+nav{position:fixed;top:0;left:0;right:0;z-index:60;background:color-mix(in srgb,var(--ink) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;gap:20px;padding:14px 24px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:700;color:var(--text);text-decoration:none;font-size:15px}
+.brand-dot{width:12px;height:12px;border-radius:50%;background:var(--purple);box-shadow:0 0 12px var(--purple)}
+.nav-links{display:flex;gap:6px;margin-left:auto}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:500;padding:7px 12px;border-radius:8px;transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a.active{color:var(--text);background:var(--panel2)}
+.nav-tools{display:flex;align-items:center;gap:8px}
+.icon-btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;width:38px;height:38px;font-size:16px;cursor:pointer;display:grid;place-items:center;transition:border-color .2s}
+.icon-btn:hover{border-color:var(--purple)}
+.burger{display:none}
+.mobile-menu{display:none}
+@media (max-width:880px){
+  .nav-links{display:none}
+  .burger{display:grid}
+  .mobile-menu{position:fixed;top:66px;left:0;right:0;z-index:59;background:var(--ink);border-bottom:1px solid var(--line);padding:10px 20px 18px;flex-direction:column;gap:2px}
+  .mobile-menu.open{display:flex}
+  .mobile-menu a{color:var(--body);text-decoration:none;padding:11px 10px;border-radius:8px;font-weight:500}
+  .mobile-menu a:hover{background:var(--panel2);color:var(--text)}
+}
+
+/* ============ Progress bar ============ */
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--purple),var(--teal));width:0;z-index:70;transition:width .1s linear}
+
+/* ============ Hero ============ */
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(1100px 600px at 78% -10%,rgba(120,68,249,.35),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(94,234,212,.14),transparent 60%),var(--ink)}
+html[data-theme="light"] .hero{background:radial-gradient(1100px 600px at 78% -10%,rgba(120,68,249,.16),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(94,234,212,.14),transparent 60%),var(--ink)}
+.hero-in{max-width:var(--maxw);margin:0 auto;padding:130px 24px 80px;width:100%}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--lav);text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-size:clamp(2.3rem,6vw,4.1rem);font-weight:800;max-width:14ch;margin-bottom:22px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--purple),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.tag{font-size:clamp(1rem,2.2vw,1.2rem);max-width:52ch;margin-bottom:34px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-weight:600;font-size:14.5px;text-decoration:none;border-radius:12px;padding:13px 22px;cursor:pointer;border:1px solid transparent;transition:transform .15s,box-shadow .2s,border-color .2s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--purple);color:#fff;box-shadow:0 8px 24px rgba(120,68,249,.4)}
+.btn-primary:hover{box-shadow:0 10px 30px rgba(120,68,249,.55)}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--purple)}
+.hero-pills{display:flex;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;color:var(--text)}
+.pill i{width:8px;height:8px;border-radius:50%;display:inline-block}
+
+/* ============ Sections ============ */
+section{padding:88px 24px}
+.wrap{max-width:var(--maxw);margin:0 auto}
+.sec-eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin-bottom:12px;color:var(--lav)}
+.sec-title{font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:700;margin-bottom:14px}
+.sec-lead{max-width:62ch;margin-bottom:38px}
+
+/* reveal animation */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* ============ KPI ============ */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px 20px;text-align:center;box-shadow:var(--shadow)}
+.kpi b{display:block;font-family:var(--head);font-size:2.6rem;font-weight:800;line-height:1;margin-bottom:8px}
+.kpi span{display:block;color:var(--text);font-weight:600;font-size:14px;margin-bottom:4px}
+.kpi small{color:var(--muted);font-size:12px}
+@media (max-width:880px){.kpis{grid-template-columns:repeat(2,1fr)}}
+
+/* ============ Overview stage grid ============ */
+.stage-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stage-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--rs);padding:18px 16px;text-decoration:none;transition:transform .18s,border-color .18s;display:block}
+.stage-card:hover{transform:translateY(-3px);border-color:var(--purple)}
+.stage-card b{display:block;font-family:var(--head);font-size:1.3rem;margin-bottom:4px}
+.stage-card strong{display:block;color:var(--text);font-size:14px;font-weight:600;margin-bottom:5px}
+.stage-card small{color:var(--muted);font-size:12px;line-height:1.5;display:block}
+@media (max-width:880px){.stage-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.stage-grid{grid-template-columns:1fr}}
+
+/* ============ Callout ============ */
+.callout{display:flex;gap:16px;background:var(--panel2);border:1px solid var(--line);border-left:none;border-radius:var(--rs);padding:20px 22px;margin-top:30px}
+.callout .co-ico{font-size:20px;line-height:1.4}
+.callout b{color:var(--text)}
+.callout.green{border-color:color-mix(in srgb,var(--green) 45%,var(--line))}
+.callout.amber{border-color:color-mix(in srgb,var(--amber) 45%,var(--line))}
+.callout.teal{border-color:color-mix(in srgb,var(--teal) 45%,var(--line))}
+.callout.purple{border-color:color-mix(in srgb,var(--purple) 55%,var(--line))}
+
+/* ============ Pipeline rail ============ */
+.stages-zone{position:relative}
+.rail{position:absolute;left:11px;top:0;bottom:0;width:2px;background:var(--line)}
+.rail-fill{position:absolute;left:0;top:0;width:100%;height:0;background:linear-gradient(180deg,var(--purple),var(--teal))}
+.stage-sec{position:relative;padding:64px 0 64px 56px}
+.stage-node{position:absolute;left:0;top:70px;width:24px;height:24px;border-radius:50%;background:var(--ink);border:2px solid var(--line);display:grid;place-items:center;font-size:10px;font-weight:700;font-family:var(--head);color:var(--muted);transition:border-color .3s,color .3s,box-shadow .3s}
+.stage-sec.lit .stage-node{border-color:var(--purple);color:var(--text);box-shadow:0 0 14px rgba(120,68,249,.6)}
+.stage-tag{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px}
+.stage-title{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:700;margin-bottom:12px}
+.stage-lead{max-width:60ch;margin-bottom:26px}
+@media (max-width:640px){.stage-sec{padding-left:40px}.rail{left:9px}.stage-node{width:20px;height:20px;top:66px}}
+
+/* ============ Tables ============ */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--rs);overflow:hidden;font-size:14px}
+.tbl th{background:var(--panel2);color:var(--text);text-align:left;font-weight:600;padding:13px 16px;font-size:13px;border-bottom:2px solid var(--purple)}
+.tbl td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tbody tr{transition:background .15s}
+.tbl tbody tr:hover{background:var(--panel2)}
+.tbl .c-green{color:var(--green)}.tbl .c-pink{color:var(--pink)}.tbl .c-lav{color:var(--lav);font-weight:600}
+.tbl-scroll{overflow-x:auto;border-radius:var(--rs)}
+@media (max-width:640px){.tbl{font-size:13px}.tbl th,.tbl td{padding:10px 12px}}
+
+/* weak vs strong */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vs-col h4{font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px;font-family:var(--sans)}
+.vs-item{background:var(--panel);border:1px solid var(--line);border-radius:var(--rs);padding:14px 16px;margin-bottom:12px;font-size:14px;transition:transform .15s,border-color .15s}
+.vs-item:hover{transform:translateX(3px)}
+.vs-weak .vs-item{color:var(--muted)}
+.vs-weak .vs-item:hover{border-color:var(--pink)}
+.vs-strong .vs-item{color:var(--text);background:var(--panel2)}
+.vs-strong .vs-item:hover{border-color:var(--green)}
+@media (max-width:720px){.vs{grid-template-columns:1fr}}
+
+/* ============ Phase tabs ============ */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab-btn{background:var(--panel);border:1px solid var(--line);color:var(--body);border-radius:999px;padding:9px 16px;font-family:var(--sans);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.tab-btn:hover{border-color:var(--purple);color:var(--text)}
+.tab-btn.active{background:var(--purple);border-color:var(--purple);color:#fff}
+.tab-panel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px 28px;box-shadow:var(--shadow)}
+.tab-panel.active{display:block;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tab-panel.active{animation:none}}
+.tab-panel h4{font-size:1.1rem;margin-bottom:6px}
+.tab-panel .ph-meta{font-size:13.5px;margin-bottom:16px}
+.tab-panel .ph-meta b{color:var(--text)}
+.qs{list-style:none}
+.qs li{padding:9px 0 9px 26px;position:relative;font-size:14px;border-bottom:1px dashed var(--line)}
+.qs li:last-child{border-bottom:none}
+.qs li::before{content:"?";position:absolute;left:0;top:9px;width:17px;height:17px;border-radius:50%;background:var(--panel2);color:var(--lav);font-size:11px;font-weight:700;display:grid;place-items:center}
+
+/* ============ 10-step flow ============ */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:step}
+.flow-step{background:var(--panel);border:1px solid var(--line);border-radius:var(--rs);padding:16px 14px;position:relative;transition:border-color .2s,transform .2s}
+.flow-step:hover{border-color:var(--teal);transform:translateY(-3px)}
+.flow-step b{display:block;font-family:var(--head);font-size:1.1rem;color:var(--teal);margin-bottom:4px}
+.flow-step:nth-child(n+6) b{color:var(--pink)}
+.flow-step strong{display:block;color:var(--text);font-size:13.5px;font-weight:600;margin-bottom:4px}
+.flow-step small{color:var(--muted);font-size:11.5px;line-height:1.5;display:block}
+@media (max-width:900px){.flow{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.flow{grid-template-columns:repeat(2,1fr)}}
+
+/* ============ Scorecard ============ */
+.score-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}
+@media (max-width:860px){.score-grid{grid-template-columns:1fr}}
+.factor{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--rs);padding:12px 16px;margin-bottom:10px}
+.factor span{font-size:14px;color:var(--text);font-weight:500}
+.factor small{display:block;color:var(--muted);font-size:11.5px;font-weight:400}
+.dots{display:flex;gap:6px}
+.dot{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:11.5px;font-weight:600;font-family:var(--sans);cursor:pointer;transition:all .15s}
+.dot:hover{border-color:var(--purple);color:var(--text)}
+.dot.sel{background:var(--purple);border-color:var(--purple);color:#fff}
+.verdict{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow);position:sticky;top:96px}
+.verdict .total{font-family:var(--head);font-size:3rem;font-weight:800;color:var(--text);line-height:1}
+.verdict .total em{font-style:normal;font-size:1.1rem;color:var(--muted);font-weight:600}
+.band{display:flex;gap:12px;align-items:baseline;padding:11px 14px;border-radius:10px;border:1px solid var(--line);margin-top:10px;transition:all .2s;font-size:13px}
+.band b{font-family:var(--head);font-size:15px;min-width:52px}
+.band span{color:var(--text);font-weight:600}
+.band small{display:block;color:var(--muted)}
+.band.hit{border-width:2px;background:var(--panel2)}
+.band[data-b="a"] b{color:var(--green)}.band[data-b="a"].hit{border-color:var(--green)}
+.band[data-b="b"] b{color:var(--teal)}.band[data-b="b"].hit{border-color:var(--teal)}
+.band[data-b="c"] b{color:var(--amber)}.band[data-b="c"].hit{border-color:var(--amber)}
+.band[data-b="d"] b{color:var(--pink)}.band[data-b="d"].hit{border-color:var(--pink)}
+.mini-note{font-size:12px;color:var(--muted);margin-top:14px}
+
+/* ============ Negotiation ============ */
+.neg{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media (max-width:820px){.neg{grid-template-columns:1fr}}
+.neg h4{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-family:var(--sans);margin-bottom:14px}
+.neg-item{background:var(--panel);border:1px solid var(--line);border-radius:var(--rs);padding:14px 16px;margin-bottom:10px;transition:border-color .15s}
+.neg-item:hover{border-color:var(--purple)}
+.neg-item strong{display:block;color:var(--text);font-size:14px;margin-bottom:3px}
+.neg-item small{color:var(--muted);font-size:12.5px;line-height:1.55}
+
+/* ============ Templates ============ */
+.tpl-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.tpl-grid{grid-template-columns:1fr}}
+.tpl{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s;box-shadow:var(--shadow)}
+.tpl:hover{border-color:var(--purple)}
+.tpl-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tpl-head strong{color:var(--text);font-size:15px}
+.tpl pre{font-family:var(--mono);font-size:12.5px;line-height:1.7;color:var(--body);white-space:pre-wrap;background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px 16px;max-height:170px;overflow:hidden;position:relative;cursor:pointer}
+.tpl pre::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44px;background:linear-gradient(transparent,var(--ink))}
+.tpl-actions{display:flex;gap:10px}
+.btn-sm{font-size:12.5px;padding:9px 14px;border-radius:9px}
+.btn-copy.copied{background:var(--green);border-color:var(--green);color:#062b1e;box-shadow:none}
+
+/* ============ Modal ============ */
+.modal-back{position:fixed;inset:0;background:rgba(4,2,10,.72);backdrop-filter:blur(4px);z-index:80;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-back.open{display:flex;animation:fadeIn .25s ease}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);max-width:640px;width:100%;max-height:82vh;overflow:auto;padding:28px;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.modal h4{font-size:1.15rem;margin-bottom:16px;padding-right:40px}
+.modal pre{font-family:var(--mono);font-size:13.5px;line-height:1.75;white-space:pre-wrap;color:var(--body);background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:18px}
+.modal-x{position:absolute;top:16px;right:16px}
+.modal-wrap{position:relative}
+.modal .tpl-actions{margin-top:16px}
+
+/* ============ Checklist ============ */
+.chk-bar{height:10px;background:var(--panel);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:6px 0 26px}
+.chk-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--purple),var(--teal));border-radius:999px;transition:width .35s ease}
+.chk-count{font-size:13px;color:var(--muted)}
+.chk-count b{color:var(--text)}
+.chk-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:760px){.chk-list{grid-template-columns:1fr}}
+.chk{display:flex;align-items:center;gap:13px;background:var(--panel);border:1px solid var(--line);border-radius:var(--rs);padding:13px 16px;cursor:pointer;transition:border-color .15s;user-select:none}
+.chk:hover{border-color:var(--purple)}
+.chk input{position:absolute;opacity:0;pointer-events:none}
+.chk .box{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--muted);display:grid;place-items:center;font-size:12px;color:transparent;transition:all .15s}
+.chk input:checked ~ .box{background:var(--green);border-color:var(--green);color:#062b1e}
+.chk input:focus-visible ~ .box{outline:2px solid var(--purple);outline-offset:2px}
+.chk span{font-size:13.5px;color:var(--text)}
+.chk input:checked ~ span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.chk-actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+
+/* ============ Footer ============ */
+footer{border-top:1px solid var(--line);padding:64px 24px 40px;background:var(--panel);text-align:center}
+footer h3{font-size:clamp(1.3rem,3vw,1.8rem);margin-bottom:10px}
+footer p{max-width:58ch;margin:0 auto 26px;font-size:14.5px}
+.foot-meta{margin-top:44px;font-size:12px;color:var(--muted);line-height:1.8}
+.foot-pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.foot-pills span{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+
+/* ============ Print ============ */
+@media print{
+  nav,#progress,.cta-row,.chk-actions,.tpl-actions,.icon-btn,.mobile-menu,.dots{display:none!important}
+  body{background:#fff;color:#222}
+  :root{--ink:#fff;--panel:#fff;--panel2:#f4f0ff;--line:#ddd;--text:#111;--body:#333;--muted:#666;--lav:#6D3AE8;--shadow:none}
+  section,.stage-sec{padding:24px 0;page-break-inside:avoid}
+  .hero{min-height:auto}
+  .rail,.stage-node{display:none}
+  .stage-sec{padding-left:0}
+  .tpl pre{max-height:none}
+  .tpl pre::after{display:none}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="#top"><span class="brand-dot"></span>Senior Opportunity System</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#system">System</a>
+      <a href="#stages">Stages</a>
+      <a href="#scorecards">Scorecard</a>
+      <a href="#templates">Templates</a>
+      <a href="#checklist">Checklist</a>
+    </div>
+    <div class="nav-tools">
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle light and dark theme" title="Toggle theme">🌙</button>
+      <button class="icon-btn burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#system">System</a>
+  <a href="#stages">Stages</a>
+  <a href="#scorecards">Scorecard</a>
+  <a href="#templates">Templates</a>
+  <a href="#checklist">Checklist</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="hero-in">
+    <div class="eyebrow rv">🎯 A shareable playbook for senior candidates</div>
+    <h1 class="rv">Run your job search <em>like a product.</em></h1>
+    <p class="tag rv">The job search is not a volume game. It is an opportunity-quality system: map the market, qualify each lead, prepare strategically, control the process, and decide calmly.</p>
+    <div class="cta-row rv">
+      <a class="btn btn-primary" href="#system">Explore the system</a>
+      <a class="btn btn-ghost" href="#checklist">Open the checklist</a>
+    </div>
+    <div class="hero-pills rv">
+      <span class="pill"><i style="background:var(--green)"></i>Position clearly</span>
+      <span class="pill"><i style="background:var(--teal)"></i>Filter early</span>
+      <span class="pill"><i style="background:var(--pink)"></i>Prepare deeply</span>
+      <span class="pill"><i style="background:var(--amber)"></i>Negotiate calmly</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ SYSTEM OVERVIEW ============ -->
+<section id="system">
+  <div class="wrap">
+    <div class="sec-eyebrow rv">The system</div>
+    <h2 class="sec-title rv">One funnel, eight stages, every opportunity</h2>
+    <p class="sec-lead rv">Use this process as a weekly operating rhythm. Every opportunity moves through the same funnel, so decisions become less emotional and more evidence-based. This playbook generalizes the Interview Champion framework as a practical, reusable operating system for finding, evaluating and converting high-quality roles.</p>
+
+    <div class="kpis rv" id="kpis">
+      <div class="kpi"><b style="color:var(--green)" data-count="8">0</b><span>System stages</span><small>From positioning to closing</small></div>
+      <div class="kpi"><b style="color:var(--teal)" data-count="5">0</b><span>Interview phases</span><small>Recruiter to final decision</small></div>
+      <div class="kpi"><b style="color:var(--pink)" data-count="12" data-suffix="+">0</b><span>Signal checks</span><small>Scope, comp, team, culture</small></div>
+      <div class="kpi"><b style="color:var(--amber)" data-count="1">0</b><span>Decision score</span><small>Role quality over role quantity</small></div>
+    </div>
+
+    <div style="height:34px"></div>
+
+    <div class="stage-grid rv">
+      <a class="stage-card" href="#s1"><b style="color:var(--green)">1</b><strong>Positioning</strong><small>Define the specific problem you solve best → one-line statement</small></a>
+      <a class="stage-card" href="#s2"><b style="color:var(--green)">2</b><strong>Market map</strong><small>Identify target companies, sectors and people → contact list</small></a>
+      <a class="stage-card" href="#s3"><b style="color:var(--teal)">3</b><strong>Qualification</strong><small>Filter early for scope, team, comp and process → opportunity score</small></a>
+      <a class="stage-card" href="#s4"><b style="color:var(--teal)">4</b><strong>Outreach / inbound</strong><small>Convert conversations into qualified calls → short, direct message</small></a>
+      <a class="stage-card" href="#s5"><b style="color:var(--pink)">5</b><strong>Interview prep</strong><small>Prepare company, role and self-fit thesis → interview canvas</small></a>
+      <a class="stage-card" href="#s6"><b style="color:var(--pink)">6</b><strong>Product case</strong><small>Demonstrate structured thinking and trade-offs → case narrative</small></a>
+      <a class="stage-card" href="#s7"><b style="color:var(--amber)">7</b><strong>Follow-up</strong><small>Keep momentum and clarify next steps → follow-up message</small></a>
+      <a class="stage-card" href="#s8"><b style="color:var(--amber)">8</b><strong>Negotiation / close</strong><small>Evaluate full package and decide calmly → final decision score</small></a>
+    </div>
+
+    <div class="callout teal rv">
+      <div class="co-ico">🧭</div>
+      <div><b>Operating principle.</b> Never let the company be the only side evaluating. You are also evaluating the company, manager, product culture, risk, compensation and learning curve.</div>
+    </div>
+
+    <div style="height:34px"></div>
+
+    <div class="tbl-scroll rv">
+      <table class="tbl">
+        <thead><tr><th>Goal</th><th>What it means</th><th>How to measure it</th></tr></thead>
+        <tbody>
+          <tr><td class="c-lav">Quality over volume</td><td>Prioritize opportunities with real fit and upside.</td><td>High % of calls that progress to next stage</td></tr>
+          <tr><td class="c-lav">Early clarity</td><td>Avoid investing time before role, scope and compensation are understood.</td><td>Key questions answered before deep interviews</td></tr>
+          <tr><td class="c-lav">Senior positioning</td><td>Show judgment, trade-offs and business impact, not just task execution.</td><td>Interviews become strategic conversations</td></tr>
+          <tr><td class="c-lav">Calm negotiation</td><td>Negotiate from value and options, not urgency.</td><td>Final offer improves or decision is clearer</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STAGES ============ -->
+<section id="stages" style="padding-top:40px">
+  <div class="wrap stages-zone">
+    <div class="rail"><div class="rail-fill" id="railFill"></div></div>
+
+    <!-- STAGE 1 -->
+    <div class="stage-sec" id="s1">
+      <div class="stage-node">1</div>
+      <div class="stage-tag rv" style="color:var(--green)">Stage 1 · Positioning</div>
+      <h3 class="stage-title rv">🎯 Be easy to remember</h3>
+      <p class="stage-lead rv">The strongest candidates are easy to remember. Replace generic positioning with a clear domain, problem type and proof of impact.</p>
+      <div class="vs rv">
+        <div class="vs-col vs-weak">
+          <h4 style="color:var(--muted)">Weak positioning</h4>
+          <div class="vs-item">“Product Manager”</div>
+          <div class="vs-item">“Senior PM”</div>
+          <div class="vs-item">“I build products”</div>
+          <div class="vs-item">“I have experience”</div>
+        </div>
+        <div class="vs-col vs-strong">
+          <h4 style="color:var(--green)">Strong positioning</h4>
+          <div class="vs-item">“Product Manager focused on activation, onboarding and growth.”</div>
+          <div class="vs-item">“Senior PM for regulated fintech, identity, payments or marketplace products.”</div>
+          <div class="vs-item">“I improve conversion, trust and retention in complex user journeys.”</div>
+          <div class="vs-item">“I have evidence: metrics, shipped products, cross-functional leadership and trade-offs.”</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAGE 2 -->
+    <div class="stage-sec" id="s2">
+      <div class="stage-node">2</div>
+      <div class="stage-tag rv" style="color:var(--green)">Stage 2 · Market map</div>
+      <h3 class="stage-title rv">🧭 Build a target market map</h3>
+      <p class="stage-lead rv">The map decides where you invest energy. Everything outside it is noise by default.</p>
+      <div class="tbl-scroll rv">
+        <table class="tbl">
+          <thead><tr><th>Bucket</th><th>Examples to include</th><th>Why it matters</th></tr></thead>
+          <tbody>
+            <tr><td class="c-lav">Industries</td><td>Fintech, payments, crypto, SaaS, marketplace, identity, AI tools</td><td>Focuses the search where your story has leverage.</td></tr>
+            <tr><td class="c-lav">Company stage</td><td>Seed, Series A/B/C, scale-up, public company</td><td>Changes risk, scope, comp and chaos level.</td></tr>
+            <tr><td class="c-lav">Role types</td><td>PM, Senior PM, Staff PM, Product Lead, Head of Product</td><td>Prevents applying below or above fit without intent.</td></tr>
+            <tr><td class="c-lav">People</td><td>Recruiters, PM leaders, founders, peers, ex-colleagues</td><td>Creates warm paths instead of cold applications only.</td></tr>
+            <tr><td class="c-lav">Geo / modality</td><td>Remote-first, LATAM-friendly, US/EU time zones</td><td>Avoids process waste.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- STAGE 3 -->
+    <div class="stage-sec" id="s3">
+      <div class="stage-node">3</div>
+      <div class="stage-tag rv" style="color:var(--teal)">Stage 3 · Qualification</div>
+      <h3 class="stage-title rv">Minimum questions before investing time</h3>
+      <p class="stage-lead rv">Before taking a call, try to learn enough to decide whether the opportunity deserves time. The goal is not to be difficult; it is to be efficient and senior.</p>
+      <div class="tbl-scroll rv">
+        <table class="tbl">
+          <thead><tr><th>Area</th><th>Question to ask</th><th>🟢 Green signal</th><th>🔴 Red flag</th></tr></thead>
+          <tbody>
+            <tr><td class="c-lav">Scope</td><td>What problem is this role expected to solve in the next 6-12 months?</td><td class="c-green">Clear business problem</td><td class="c-pink">Vague “own product” language</td></tr>
+            <tr><td class="c-lav">Team</td><td>Who does this role report to and how is the squad structured?</td><td class="c-green">Defined manager and cross-functional team</td><td class="c-pink">No clear reporting line</td></tr>
+            <tr><td class="c-lav">Seniority</td><td>What decisions will this person own?</td><td class="c-green">Decision authority</td><td class="c-pink">Pure backlog management</td></tr>
+            <tr><td class="c-lav">Compensation</td><td>What is the approved compensation range?</td><td class="c-green">Range shared early</td><td class="c-pink">“Depends on candidate” forever</td></tr>
+            <tr><td class="c-lav">Process</td><td>How many stages and what does each stage assess?</td><td class="c-green">Transparent process</td><td class="c-pink">Undefined or constantly changing loop</td></tr>
+            <tr><td class="c-lav">Remote setup</td><td>Is this remote-first or remote-compatible?</td><td class="c-green">Async norms and distributed team</td><td class="c-pink">Hidden relocation or hybrid expectation</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout amber rv">
+        <div class="co-ico">⚠️</div>
+        <div><b>Rule of thumb.</b> If three or more critical questions are unanswered, keep the opportunity warm but do not over-invest until clarity improves.</div>
+      </div>
+    </div>
+
+    <!-- STAGE 4 -->
+    <div class="stage-sec" id="s4">
+      <div class="stage-node">4</div>
+      <div class="stage-tag rv" style="color:var(--teal)">Stage 4 · Outreach / inbound</div>
+      <h3 class="stage-title rv">Convert conversations into qualified calls</h3>
+      <p class="stage-lead rv">Whether the lead is inbound or outbound, the play is the same: a short, direct message that shows fit and asks for the context you need before scheduling. The output of this stage is a qualified call, not a longer inbox thread.</p>
+      <div class="callout purple rv">
+        <div class="co-ico">💬</div>
+        <div><b>Use the template.</b> The <a href="#templates" style="color:var(--lav)">inbound recruiter reply</a> below does the work: it signals genuine interest, requests scope, process, remote setup and range, and moves straight to a conversation when there is fit.</div>
+      </div>
+    </div>
+
+    <!-- STAGE 5 -->
+    <div class="stage-sec" id="s5">
+      <div class="stage-node">5</div>
+      <div class="stage-tag rv" style="color:var(--pink)">Stage 5 · Interview Champion playbook</div>
+      <h3 class="stage-title rv">Five phases, five different signal sources</h3>
+      <p class="stage-lead rv">The Interview Champion method treats every interview as a different signal source. Each phase has a purpose, a strategy and specific questions. This avoids repeating the same conversation five times.</p>
+
+      <div class="rv">
+        <div class="tabs" role="tablist" id="phaseTabs">
+          <button class="tab-btn active" data-tab="p1" role="tab" aria-selected="true">1 · Recruiter</button>
+          <button class="tab-btn" data-tab="p2" role="tab" aria-selected="false">2 · Hiring manager</button>
+          <button class="tab-btn" data-tab="p3" role="tab" aria-selected="false">3 · Challenge / case</button>
+          <button class="tab-btn" data-tab="p4" role="tab" aria-selected="false">4 · Stakeholders</button>
+          <button class="tab-btn" data-tab="p5" role="tab" aria-selected="false">5 · Final / culture</button>
+        </div>
+
+        <div class="tab-panel active" id="p1" role="tabpanel">
+          <h4>Phase 1 · Recruiter screening</h4>
+          <p class="ph-meta"><b>Evaluates:</b> logistics, basic fit, salary alignment · <b>Your objective:</b> validate process, range, scope and risk early.<br><b>Strategy:</b> connect your career evolution to the company need, but do not oversell before understanding the role.</p>
+          <ul class="qs">
+            <li>What is the expected scope of ownership for this role?</li>
+            <li>What would success look like in the first 6 months?</li>
+            <li>Why is this position open: growth, backfill or team expansion?</li>
+            <li>What is the approved compensation range and total package structure?</li>
+            <li>What are the expected interview stages and timeline?</li>
+            <li>Is there anything about my background that gives you pause?</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" id="p2" role="tabpanel">
+          <h4>Phase 2 · Hiring manager</h4>
+          <p class="ph-meta"><b>Evaluates:</b> product depth, strategic thinking · <b>Your objective:</b> show how you diagnose, prioritize and create leverage.<br><b>Strategy:</b> move from “how I build” to “why we build,” and connect product decisions to business leverage.</p>
+          <ul class="qs">
+            <li>What is the single most important metric this team must move right now?</li>
+            <li>What are the top 3 product challenges the team is facing today?</li>
+            <li>How do you balance discovery and delivery?</li>
+            <li>How much autonomy does a PM have here versus receiving direction?</li>
+            <li>How do you manage the tension between technical debt and new features?</li>
+            <li>How does the company handle failed experiments or launches?</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" id="p3" role="tabpanel">
+          <h4>Phase 3 · Challenge / case study</h4>
+          <p class="ph-meta"><b>Evaluates:</b> execution, prioritization, design sense · <b>Your objective:</b> treat it as a consulting engagement with constraints.<br><b>Strategy:</b> do not jump into solutions. First uncover persona, constraints, data, success metric and strategic goal.</p>
+          <ul class="qs">
+            <li>Who is the primary persona we are solving for?</li>
+            <li>What user pain point are we prioritizing and why?</li>
+            <li>What data supports or challenges the assumptions?</li>
+            <li>Are there technical, legal, risk or budget constraints?</li>
+            <li>What is the strategic goal: revenue, retention, market share, risk reduction or activation?</li>
+            <li>How will we know three months later whether this was the right solution?</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" id="p4" role="tabpanel">
+          <h4>Phase 4 · Stakeholders / cross-functional</h4>
+          <p class="ph-meta"><b>Evaluates:</b> collaboration, influence, cross-functional empathy · <b>Your objective:</b> understand friction, data access and decision speed.<br><b>Strategy:</b> show empathy for Engineering, Design, Data, Sales, Support and Compliance. Look for friction and decision-making quality.</p>
+          <ul class="qs">
+            <li>What does an ideal partnership with Product look like to you?</li>
+            <li>What is one thing Product does today that makes your job harder?</li>
+            <li>How are disagreements between Product, Engineering and Design resolved?</li>
+            <li>How accessible is data?</li>
+            <li>How is user feedback from Sales or Support fed back into the roadmap?</li>
+            <li>Does decision-making move fast or get stuck in committees?</li>
+          </ul>
+        </div>
+
+        <div class="tab-panel" id="p5" role="tabpanel">
+          <h4>Phase 5 · Final / culture</h4>
+          <p class="ph-meta"><b>Evaluates:</b> long-term fit, values, ROI of hiring you · <b>Your objective:</b> evaluate leadership, risk and what success means.<br><b>Strategy:</b> use owner mindset. Evaluate company risk, leadership quality, mission, incentives and what success means after year one.</p>
+          <ul class="qs">
+            <li>If I were your most successful hire, what problem did I solve in year one?</li>
+            <li>What is the biggest existential risk to the company over the next 3 years?</li>
+            <li>What belief did leadership hold a year ago that has since changed?</li>
+            <li>What behaviors are rewarded here, and which are cultural mismatches?</li>
+            <li>Why will this company win against its biggest competitors?</li>
+            <li>Why did you personally choose to join, and why do you stay?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAGE 6 -->
+    <div class="stage-sec" id="s6">
+      <div class="stage-node">6</div>
+      <div class="stage-tag rv" style="color:var(--pink)">Stage 6 · Product case system</div>
+      <h3 class="stage-title rv">Ten steps: framing beats the answer</h3>
+      <p class="stage-lead rv">For case studies, the strongest signal is not only the answer. It is how you frame ambiguity, expose trade-offs and choose metrics.</p>
+      <div class="flow rv">
+        <div class="flow-step"><b>1</b><strong>Context</strong><small>What business, user and market context matters? → short problem framing</small></div>
+        <div class="flow-step"><b>2</b><strong>Persona</strong><small>Who is the primary user or customer? → main segment and pain</small></div>
+        <div class="flow-step"><b>3</b><strong>Diagnosis</strong><small>Where is the funnel, experience or business breaking? → evidence and assumptions</small></div>
+        <div class="flow-step"><b>4</b><strong>Hypothesis</strong><small>What do we believe will change behavior? → testable hypothesis</small></div>
+        <div class="flow-step"><b>5</b><strong>Options</strong><small>What alternatives exist? → 2-3 possible solutions</small></div>
+        <div class="flow-step"><b>6</b><strong>Trade-offs</strong><small>What do we gain and risk? → decision matrix</small></div>
+        <div class="flow-step"><b>7</b><strong>Decision</strong><small>What do we choose and why? → recommended bet</small></div>
+        <div class="flow-step"><b>8</b><strong>Metrics</strong><small>How do we measure success and guardrails? → North Star + guardrails</small></div>
+        <div class="flow-step"><b>9</b><strong>Rollout</strong><small>How do we learn safely? → pilot, experiment, phased launch</small></div>
+        <div class="flow-step"><b>10</b><strong>Learning</strong><small>What would we do next? → iteration plan</small></div>
+      </div>
+      <div class="callout purple rv">
+        <div class="co-ico">🧠</div>
+        <div><b>Senior signal.</b> Make the trade-off explicit. A good answer improves one metric. A senior answer improves one metric while protecting risk, margin, user trust and operational complexity.</div>
+      </div>
+    </div>
+
+    <!-- STAGE 7 -->
+    <div class="stage-sec" id="s7">
+      <div class="stage-node">7</div>
+      <div class="stage-tag rv" style="color:var(--amber)">Stage 7 · Scorecards and decision tools</div>
+      <h3 class="stage-title rv" id="scorecards">Quantify intuition — try it live</h3>
+      <p class="stage-lead rv">Score each factor from 1 to 5. The goal is to quantify intuition so you can compare opportunities consistently. Tap the dots: the verdict updates as you go.</p>
+
+      <div class="score-grid rv">
+        <div id="factors">
+          <div class="factor" data-f="0"><span>Product culture<small>1 = mostly opinion-led · 5 = data-informed and user-informed</small></span><div class="dots"></div></div>
+          <div class="factor" data-f="1"><span>Financial stability<small>1 = unclear runway or revenue · 5 = clear revenue, funding or sustainability</small></span><div class="dots"></div></div>
+          <div class="factor" data-f="2"><span>Growth potential<small>1 = flat role · 5 = clear career path or scope expansion</small></span><div class="dots"></div></div>
+          <div class="factor" data-f="3"><span>Manager quality<small>1 = low clarity or low trust · 5 = strong coach and decision-maker</small></span><div class="dots"></div></div>
+          <div class="factor" data-f="4"><span>Tech complexity<small>1 = legacy chaos without plan · 5 = interesting complexity with support</small></span><div class="dots"></div></div>
+          <div class="factor" data-f="5"><span>Comp and benefits<small>1 = below market · 5 = competitive and aligned with scope</small></span><div class="dots"></div></div>
+          <div class="factor" data-f="6"><span>Work-life integration<small>1 = high stress, unclear norms · 5 = healthy async and remote norms</small></span><div class="dots"></div></div>
+        </div>
+        <div class="verdict">
+          <div class="sec-eyebrow" style="margin-bottom:6px">Decision formula</div>
+          <div class="total"><span id="scoreTotal">0</span><em> / 35</em></div>
+          <div class="band" data-b="a"><b>32-35</b><div><span>Excellent opportunity</span><small>Prioritize and prepare deeply</small></div></div>
+          <div class="band" data-b="b"><b>26-31</b><div><span>Good, with some questions</span><small>Continue, but close gaps</small></div></div>
+          <div class="band" data-b="c"><b>20-25</b><div><span>Mixed opportunity</span><small>Proceed only if upside is specific</small></div></div>
+          <div class="band" data-b="d"><b>&lt;20</b><div><span>Low-quality or risky</span><small>Do not over-invest</small></div></div>
+          <p class="mini-note">Before accepting, also run the offer scorecard: compensation, stability, career growth, manager quality, work-life balance and mission fit — do I care enough about the problem to endure hard phases?</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAGE 8 -->
+    <div class="stage-sec" id="s8" style="padding-bottom:20px">
+      <div class="stage-node">8</div>
+      <div class="stage-tag rv" style="color:var(--amber)">Stage 8 · Follow-up and negotiation</div>
+      <h3 class="stage-title rv">🏁 Negotiate from clarity, not urgency</h3>
+      <p class="stage-lead rv">The negotiation system is built around calm confidence, specificity and optionality. Do not anchor too early, do not accept on the spot, and do not negotiate from panic.</p>
+      <div class="neg rv">
+        <div>
+          <h4 style="color:var(--green)">Behaviors</h4>
+          <div class="neg-item"><strong>Ask for time</strong><small>Thank them, show excitement, then ask for 24-48 hours to evaluate.</small></div>
+          <div class="neg-item"><strong>Evaluate the full package</strong><small>Base, bonus, equity, PTO, benefits, learning budget, review cycle and risk.</small></div>
+          <div class="neg-item"><strong>Negotiate from value</strong><small>Tie the ask to scope, market level, experience and impact.</small></div>
+          <div class="neg-item"><strong>Use specific asks</strong><small>Avoid vague “can you improve it?” language. Ask for a concrete adjustment.</small></div>
+          <div class="neg-item"><strong>Keep the relationship strong</strong><small>Frame it as finding a package that works for both sides.</small></div>
+        </div>
+        <div>
+          <h4 style="color:var(--teal)">Levers beyond base salary</h4>
+          <div class="neg-item"><strong>Performance bonus</strong><small>When base is capped but outcomes can be rewarded.</small></div>
+          <div class="neg-item"><strong>Equity / stock options</strong><small>When company upside is real and terms are understandable.</small></div>
+          <div class="neg-item"><strong>Sign-on bonus</strong><small>When they cannot change recurring compensation.</small></div>
+          <div class="neg-item"><strong>Additional PTO</strong><small>When flexibility matters and comp is constrained.</small></div>
+          <div class="neg-item"><strong>Learning budget</strong><small>When the role requires continuous upskilling.</small></div>
+          <div class="neg-item"><strong>Early compensation review</strong><small>When scope is high but the company needs proof before raising comp.</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEMPLATES ============ -->
+<section id="templates" style="background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-eyebrow rv">Templates</div>
+    <h2 class="sec-title rv">Copy-ready messages</h2>
+    <p class="sec-lead rv">Four messages that do the heavy lifting across the funnel. Click a card to expand, or copy straight to your clipboard.</p>
+    <div class="tpl-grid rv" id="tplGrid"></div>
+  </div>
+</section>
+
+<!-- ============ CHECKLIST ============ -->
+<section id="checklist">
+  <div class="wrap">
+    <div class="sec-eyebrow rv">Operating checklist</div>
+    <h2 class="sec-title rv">Run this for every opportunity</h2>
+    <p class="sec-lead rv">Ten checkpoints from positioning to negotiation. Your progress is saved on this device.</p>
+    <div class="rv">
+      <div class="chk-count"><b id="chkDone">0</b> of <b>10</b> complete</div>
+      <div class="chk-bar"><div class="chk-fill" id="chkFill"></div></div>
+      <div class="chk-list" id="chkList"></div>
+      <div class="callout teal" id="finalTest">
+        <div class="co-ico">🏁</div>
+        <div><b>Final test.</b> Would you still want this role if they made you an offer today? If the answer is unclear, you still need more discovery.</div>
+      </div>
+      <div class="chk-actions">
+        <button class="btn btn-ghost btn-sm" id="exportBtn">⬇ Export progress (JSON)</button>
+        <button class="btn btn-ghost btn-sm" id="printBtn">🖨 Print version</button>
+        <button class="btn btn-ghost btn-sm" id="resetBtn">↺ Reset checklist</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <h3>Don't just try to get chosen.<br>Design a process to choose better.</h3>
+    <p>Every question has intent. Every answer connects to evidence. Every phase reduces uncertainty. Start today: write your one-liner, map your market and score your active opportunities.</p>
+    <a class="btn btn-primary" href="#top">Back to the system ↑</a>
+    <div class="foot-meta">
+      Senior Opportunity System · A friend-ready playbook based on the Interview Champion framework.<br>
+      Anonymized version. No personal, company-confidential, salary-specific or proprietary data included.
+      <div class="foot-pills">
+        <span>Position clearly</span><span>Filter early</span><span>Prepare deeply</span><span>Negotiate calmly</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MODAL ============ -->
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal modal-wrap">
+    <button class="icon-btn modal-x" id="modalX" aria-label="Close">✕</button>
+    <h4 id="modalTitle"></h4>
+    <pre id="modalBody"></pre>
+    <div class="tpl-actions">
+      <button class="btn btn-primary btn-sm btn-copy" id="modalCopy">Copy to clipboard</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- Safe storage (falls back to memory where localStorage is blocked, e.g. sandboxed previews) ---------- */
+var mem = {};
+var store = {
+  get: function(k){ try { return window.localStorage.getItem(k); } catch(e){ return (k in mem) ? mem[k] : null; } },
+  set: function(k,v){ try { window.localStorage.setItem(k,v); } catch(e){ mem[k]=v; } }
+};
+
+/* ---------- Theme ---------- */
+var themeBtn = document.getElementById('themeBtn');
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  themeBtn.textContent = t === 'dark' ? '🌙' : '☀️';
+}
+applyTheme(store.get('sos-theme') || 'dark');
+themeBtn.addEventListener('click', function(){
+  var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyTheme(next); store.set('sos-theme', next);
+});
+
+/* ---------- Mobile menu ---------- */
+var burger = document.getElementById('burgerBtn');
+var mobileMenu = document.getElementById('mobileMenu');
+burger.addEventListener('click', function(){
+  var open = mobileMenu.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+mobileMenu.addEventListener('click', function(e){
+  if (e.target.tagName === 'A') mobileMenu.classList.remove('open');
+});
+
+/* ---------- Scroll progress + rail fill ---------- */
+var progress = document.getElementById('progress');
+var railFill = document.getElementById('railFill');
+var stagesZone = document.querySelector('.stages-zone');
+function onScroll(){
+  var doc = document.documentElement;
+  var max = doc.scrollHeight - window.innerHeight;
+  progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+  if (stagesZone) {
+    var r = stagesZone.getBoundingClientRect();
+    var visible = Math.min(Math.max(window.innerHeight * 0.55 - r.top, 0), r.height);
+    railFill.style.height = visible + 'px';
+  }
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('resize', onScroll);
+onScroll();
+
+/* ---------- Reveal on scroll + stage node lighting ---------- */
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if (en.isIntersecting) { en.target.classList.add('on'); io.unobserve(en.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+var nodeIO = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){ en.target.classList.toggle('lit', en.isIntersecting); });
+}, { rootMargin: '-25% 0px -55% 0px' });
+document.querySelectorAll('.stage-sec').forEach(function(el){ nodeIO.observe(el); });
+
+/* ---------- Scroll spy ---------- */
+var spyMap = { system:'system', stages:'stages', scorecards:'scorecards', templates:'templates', checklist:'checklist' };
+var navAs = document.querySelectorAll('#navLinks a');
+var spyIO = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if (!en.isIntersecting) return;
+    var id = en.target.id;
+    navAs.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
+  });
+}, { rootMargin: '-40% 0px -50% 0px' });
+Object.keys(spyMap).forEach(function(id){
+  var el = document.getElementById(id);
+  if (el) spyIO.observe(el);
+});
+
+/* ---------- KPI count-up ---------- */
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var kpiIO = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if (!en.isIntersecting) return;
+    kpiIO.unobserve(en.target);
+    en.target.querySelectorAll('[data-count]').forEach(function(el){
+      var target = parseInt(el.getAttribute('data-count'), 10);
+      var suffix = el.getAttribute('data-suffix') || '';
+      if (reduced) { el.textContent = target + suffix; return; }
+      var start = null, dur = 1100;
+      function tick(ts){
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(eased * target) + (p === 1 ? suffix : '');
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  });
+}, { threshold: 0.4 });
+kpiIO.observe(document.getElementById('kpis'));
+
+/* ---------- Phase tabs ---------- */
+document.getElementById('phaseTabs').addEventListener('click', function(e){
+  var btn = e.target.closest('.tab-btn');
+  if (!btn) return;
+  document.querySelectorAll('#phaseTabs .tab-btn').forEach(function(b){
+    b.classList.toggle('active', b === btn);
+    b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+  });
+  document.querySelectorAll('.tab-panel').forEach(function(p){
+    p.classList.toggle('active', p.id === btn.getAttribute('data-tab'));
+  });
+});
+
+/* ---------- Interactive scorecard ---------- */
+var scores = [0,0,0,0,0,0,0];
+try { var saved = JSON.parse(store.get('sos-scores') || 'null'); if (Array.isArray(saved) && saved.length === 7) scores = saved; } catch(e){}
+var totalEl = document.getElementById('scoreTotal');
+function renderScore(){
+  var answered = scores.filter(function(v){ return v > 0; }).length;
+  var total = scores.reduce(function(a,b){ return a + b; }, 0);
+  totalEl.textContent = total;
+  document.querySelectorAll('.band').forEach(function(b){ b.classList.remove('hit'); });
+  if (answered === 7) {
+    var band = total >= 32 ? 'a' : total >= 26 ? 'b' : total >= 20 ? 'c' : 'd';
+    var el = document.querySelector('.band[data-b="' + band + '"]');
+    if (el) el.classList.add('hit');
+  }
+}
+document.querySelectorAll('.factor').forEach(function(f){
+  var idx = parseInt(f.getAttribute('data-f'), 10);
+  var dots = f.querySelector('.dots');
+  for (var v = 1; v <= 5; v++) {
+    (function(v){
+      var d = document.createElement('button');
+      d.className = 'dot'; d.textContent = v;
+      d.setAttribute('aria-label', 'Score ' + v);
+      if (scores[idx] === v) d.classList.add('sel');
+      d.addEventListener('click', function(){
+        scores[idx] = v;
+        dots.querySelectorAll('.dot').forEach(function(dd){ dd.classList.toggle('sel', parseInt(dd.textContent,10) <= v); });
+        store.set('sos-scores', JSON.stringify(scores));
+        renderScore();
+      });
+      dots.appendChild(d);
+    })(v);
+  }
+  if (scores[idx] > 0) dots.querySelectorAll('.dot').forEach(function(dd){ dd.classList.toggle('sel', parseInt(dd.textContent,10) <= scores[idx]); });
+});
+renderScore();
+
+/* ---------- Templates ---------- */
+var templates = [
+  { icon:'💬', title:'Inbound recruiter reply',
+    body:'Hi [Name], thanks for reaching out. The role sounds potentially aligned with my background. Before scheduling, could you share the role scope, reporting line, team setup, hiring process, remote setup and compensation range? If there is a strong fit, happy to coordinate a quick conversation. Best, [Name]' },
+  { icon:'📩', title:'Post-interview follow-up',
+    body:'Hi [Name], thanks again for the conversation today. I enjoyed learning more about the team, the product challenges and what success would look like in this role. The opportunity sounds aligned with my experience, especially around [relevant area]. Happy to share anything else that would be useful for the next step. Best, [Name]' },
+  { icon:'⏳', title:'Ask for time after offer',
+    body:"Thank you so much for the offer. I'm genuinely excited about the role and the team. I'd like to take 24-48 hours to review the full package carefully and come back with a clear answer. I appreciate the opportunity and will follow up by [day/time]." },
+  { icon:'💰', title:'Compensation conversation opener',
+    body:"I really appreciate the offer and I'm excited about the opportunity. Before moving forward, I'd like to understand whether there is flexibility in the compensation package. Based on the scope of the role, the impact expected and my experience, I would feel comfortable moving forward at [target package]. I'm confident we can find a structure that works well for both sides." }
+];
+var tplGrid = document.getElementById('tplGrid');
+function copyText(text, btn){
+  function ok(){ var t = btn.textContent; btn.classList.add('copied'); btn.textContent = '✓ Copied'; setTimeout(function(){ btn.classList.remove('copied'); btn.textContent = t; }, 1600); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(ok).catch(function(){ legacyCopy(text); ok(); });
+  } else { legacyCopy(text); ok(); }
+}
+function legacyCopy(text){
+  var ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch(e){}
+  document.body.removeChild(ta);
+}
+templates.forEach(function(t, i){
+  var card = document.createElement('div');
+  card.className = 'tpl';
+  card.innerHTML =
+    '<div class="tpl-head"><strong>' + t.icon + '  ' + t.title + '</strong></div>' +
+    '<pre data-i="' + i + '" title="Click to expand">' + t.body + '</pre>' +
+    '<div class="tpl-actions">' +
+      '<button class="btn btn-primary btn-sm btn-copy" data-i="' + i + '">Copy to clipboard</button>' +
+      '<button class="btn btn-ghost btn-sm btn-expand" data-i="' + i + '">Expand</button>' +
+    '</div>';
+  tplGrid.appendChild(card);
+});
+tplGrid.addEventListener('click', function(e){
+  var i;
+  var copyBtn = e.target.closest('.btn-copy');
+  if (copyBtn) { i = parseInt(copyBtn.getAttribute('data-i'), 10); copyText(templates[i].body, copyBtn); return; }
+  var exp = e.target.closest('.btn-expand') || e.target.closest('pre');
+  if (exp) { i = parseInt(exp.getAttribute('data-i'), 10); openModal(templates[i]); }
+});
+
+/* ---------- Modal ---------- */
+var modalBack = document.getElementById('modalBack');
+var modalTitle = document.getElementById('modalTitle');
+var modalBody = document.getElementById('modalBody');
+var modalCopy = document.getElementById('modalCopy');
+var currentTpl = null;
+function openModal(t){
+  currentTpl = t;
+  modalTitle.textContent = t.icon + '  ' + t.title;
+  modalBody.textContent = t.body;
+  modalBack.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  modalBack.classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('modalX').addEventListener('click', closeModal);
+modalBack.addEventListener('click', function(e){ if (e.target === modalBack) closeModal(); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
+modalCopy.addEventListener('click', function(){ if (currentTpl) copyText(currentTpl.body, modalCopy); });
+
+/* ---------- Checklist ---------- */
+var checks = [
+  'I can explain my positioning in one sentence.',
+  'I know why this company is hiring for this role now.',
+  'I understand scope, reporting line and decision authority.',
+  'I know the compensation range or have asked for it.',
+  'I understand the interview stages and what each stage evaluates.',
+  'I prepared 3-5 stories with problem, action, metric and learning.',
+  'I prepared questions for recruiter, hiring manager, stakeholders and final round.',
+  'I scored the opportunity using the risk scorecard.',
+  'I identified red flags and missing context.',
+  'I know my negotiation floor, target and walk-away point.'
+];
+var chkState = [];
+try { var cs = JSON.parse(store.get('sos-checklist') || 'null'); if (Array.isArray(cs) && cs.length === checks.length) chkState = cs; } catch(e){}
+if (chkState.length !== checks.length) chkState = checks.map(function(){ return false; });
+
+var chkList = document.getElementById('chkList');
+var chkDone = document.getElementById('chkDone');
+var chkFill = document.getElementById('chkFill');
+checks.forEach(function(text, i){
+  var label = document.createElement('label');
+  label.className = 'chk';
+  label.innerHTML = '<input type="checkbox" data-i="' + i + '"' + (chkState[i] ? ' checked' : '') + '><i class="box">✓</i><span>' + text + '</span>';
+  chkList.appendChild(label);
+});
+function renderChk(){
+  var done = chkState.filter(Boolean).length;
+  chkDone.textContent = done;
+  chkFill.style.width = (done / checks.length * 100) + '%';
+}
+chkList.addEventListener('change', function(e){
+  var inp = e.target.closest('input[type="checkbox"]');
+  if (!inp) return;
+  chkState[parseInt(inp.getAttribute('data-i'), 10)] = inp.checked;
+  store.set('sos-checklist', JSON.stringify(chkState));
+  renderChk();
+});
+renderChk();
+
+/* ---------- Checklist actions ---------- */
+document.getElementById('exportBtn').addEventListener('click', function(){
+  var payload = {
+    playbook: 'Senior Opportunity System',
+    exported_at: new Date().toISOString(),
+    completed: chkState.filter(Boolean).length + '/' + checks.length,
+    items: checks.map(function(t, i){ return { checkpoint: t, done: !!chkState[i] }; }),
+    risk_scorecard: { scores: scores, total: scores.reduce(function(a,b){ return a+b; }, 0) + '/35' }
+  };
+  var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'sos_checklist_progress.json';
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+});
+document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
+document.getElementById('resetBtn').addEventListener('click', function(){
+  chkState = checks.map(function(){ return false; });
+  store.set('sos-checklist', JSON.stringify(chkState));
+  chkList.querySelectorAll('input').forEach(function(inp){ inp.checked = false; });
+  renderChk();
+});
+
+})();
+</script>
+</body>
+</html>
